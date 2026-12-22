@@ -52,12 +52,12 @@
 <body>
   <div class="cont7"><img src="apst46.jpg" alt="" width="50%"></div>
   <header>
-    <div class="badge-top">📚 MODO TESTE - R$ 2,00</div>
-    <h1>Estude exatamente o que cai na prova e conquiste sua aprovação</h1>
-    <p>Apostilas completas em PDF, esquematizadas, com teoria direta ao ponto e questões comentadas da banca.</p>
-    <button class="btn-aluno" onclick="abrirLogin()">🎓 Já comprei - Entrar na Área do Aluno</button>
+    <div style="display:none" class="badge-top">📚 MODO TESTE - R$ 2,00</div>
+    <h1>Site em fase de testes </h1>
+    <p style="display:none" >Apostilas completas em PDF, esquematizadas, com teoria direta ao ponto e questões comentadas da banca.</p>
+    <button style="display:none" class="btn-aluno" onclick="abrirLogin()">🎓 Já comprei - Entrar na Área do Aluno</button>
   </header>
-  <main class="container">
+  <main style="display:none" class="container">
     <div style="display:none" class="grid">
       <div class="card"><div class="card-banner"><span class="tag-edital">Nível Médio</span><h2>Agente Administrativo</h2><span>Prefeituras e Câmaras Municipais</span></div><div class="card-body"><ul class="lista-beneficios"><li>Língua Portuguesa e Redação Oficial</li><li>Matemática e Raciocínio Lógico</li><li>Noções de Informática</li><li>Direito Administrativo e Constitucional</li><li>+250 Questões Comentadas</li></ul><div class="preco-box"><div class="preco-antigo">De R$ 59,90 por</div><div class="preco-atual">R$ 2,00 <small>à vista no Pix - TESTE</small></div></div><button class="btn-comprar" onclick="iniciarCompra('Agente Administrativo', 'https://mpago.la/1cv1nFF')">Comprar Agora</button><div class="seguranca">🔒 Download imediato após confirmação</div></div></div>
       <div class="card"><div class="card-banner destaque"><span class="tag-edital">🔥 Mais Vendida</span><h2>Combo Básico Concursos</h2><span>Base completa para qualquer edital</span></div><div class="card-body"><ul class="lista-beneficios"><li>Português Completo Esquematizado</li><li>Raciocínio Lógico do Zero</li><li>Informática para Concursos</li><li>Mapas Mentais + Caderno de Questões</li><li>Acesso Vitalício no Celular ou PC</li></ul><div class="preco-box"><div class="preco-antigo">De R$ 89,90 por</div><div class="preco-atual">R$ 2,00 <small>à vista no Pix - TESTE</small></div></div><button class="btn-comprar" onclick="iniciarCompra('Combo Básico Concursos', 'https://mpago.la/1cv1nFF')">Comprar Agora</button><div class="seguranca">🔒 Pagamento seguro via Mercado Pago</div></div></div>
@@ -65,7 +65,7 @@
     </div>
     <section class="garantias"><div><h3>⚡ Entrega Imediata</h3><p>Pagou via Pix ou Cartão, o link é liberado na hora.</p></div><div><h3>📱 Leia Onde Quiser</h3><p>Otimizado para celular, tablet ou impressão.</p></div><div><h3>🛡️ Garantia de 7 Dias</h3><p>Se não gostar, devolvemos 100% em até 7 dias.</p></div></section>
   </main>
-  <footer>© 2026 Apostilas AprovaJá - Todos os direitos reservados.</footer>
+  <footer style="display:none" >© 2026 Apostilas AprovaJá - Todos os direitos reservados.</footer>
 
   <div class="modal-overlay" id="modalOverlay"><div class="modal"><h3 id="modalTitulo">Quase lá!</h3><p>Crie seu acesso. Você vai usar para entrar na Área do Aluno.</p>
     <div class="bloco-acesso"><h4>✉️ 1 - Seu E-mail <small>- será seu USUÁRIO</small></h4><label>E-mail</label><input type="email" id="campoEmail" placeholder="exemplo@gmail.com"><label>Confirme seu E-mail</label><input type="email" id="campoEmailConfirm" placeholder="Digite novamente"><div class="msg-erro" id="msgErroEmail">❌ Os e-mails não conferem.</div><div class="msg-ok" id="msgOkEmail">✅ E-mails iguais!</div></div>
