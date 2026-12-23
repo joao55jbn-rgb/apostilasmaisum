@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="Apostilas Digitais - Concurso de São Mateus-MA">
+<meta property="og:description" content="Conteúdo atualizado. Estude pelo celular no nosso aplicativo.">
+<meta property="og:image" content="https://apostilasmaisum.com.br/banner.jpg">
+<meta property="og:url" content="https://apostilasmaisum.com.br/">
+<meta property="og:type" content="website">
   <title>MaisUm</title>
   <style>
     :root { --primary: #1e3a8a; --primary-dark: #172554; --accent: #16a34a; --accent-hover: #15803d; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #64748b; }
@@ -66,6 +71,17 @@
       .garantias { grid-template-columns: repeat(3, 1fr); padding: 2.4rem 2rem; }
       .modal { max-width: 480px; padding: 2rem; }
     }
+  .btn-aluno,.btn-compartilhar{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  width:100%;max-width:340px;
+  margin:1rem auto 0;
+  box-sizing:border-box;
+}
+.btn-compartilhar{cursor:pointer}
+.btn-compartilhar svg{width:18px;height:18px;flex-shrink:0}
+@media (min-width:900px){
+  .btn-compartilhar{display:none !important}
+}
   </style>
 </head>
 <body>
@@ -76,7 +92,10 @@
     <h1>concurso de São Mateus-MA</h1>
 
     <p>Apostilas digitais esquematizadas</p>
-    <a class="btn-aluno" href="area-aluno.html">🎓 Já comprei - Entrar na Área do Aluno</a>
+    <button class="btn-aluno btn-compartilhar" onclick="compartilharSite()">Compartilhar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.7" x2="15.4" y2="6.3"/><line x1="8.6" y1="13.3" x2="15.4" y2="17.7"/></svg></button>
+<a class="btn-aluno" href="area-aluno.html">🎓 Já comprei - Entrar na Área do Aluno</a>
+      
+      
   </header>
   <main class="container">
     <div class="grid">
@@ -195,6 +214,26 @@
     } catch(e){ alert('Erro ao salvar: ' + e.code + " - " + e.message); }
     btn.innerText = 'Criar Conta e Pagar'; btn.disabled = false;
   });
+</script>
+  <script>
+  async function compartilharSite(){
+  var url = 'https://apostilasmaisum.com.br/';
+  var texto = 'Apostilas digitais para o concurso de São Mateus-MA';
+  try{
+    var resp = await fetch('banner.jpg');
+    var blob = await resp.blob();
+    var arquivo = new File([blob], 'banner.jpg', {type:'image/jpeg'});
+    if(navigator.share && navigator.canShare && navigator.canShare({files:[arquivo]})){
+      await navigator.share({files:[arquivo], text:texto + '\n' + url, url:url});
+      return;
+    }
+  }catch(e){}
+  if(navigator.share){
+    try{ await navigator.share({title:'MaisUm', text:texto, url:url}); }catch(e){}
+  }else{
+    prompt('Copia o link:', url);
+  }
+}
 </script>
 </body>
 </html>
