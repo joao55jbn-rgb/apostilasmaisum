@@ -74,7 +74,7 @@
   .caixa-progresso{display:none;margin-top:1rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:.8rem}
   .caixa-progresso.aberto{display:block}
   body:has(#telaLeitura:not(.hidden)) > .cont7{display:none !important}
-  .topo-leitura{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-bottom:1px solid #e2e8f0}
+  .topo-leitura{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-bottom:1px solid #e2e8f0}  
   .topo-leitura img{width:110px;height:auto;display:block}
   .topo-leitura .barra-zoom{position:static;margin:0;padding:0;background:transparent}
   .frac{display: inline-flex;flex-direction: column;vertical-align: middle;text-align: center;line-height: 1.1;font-size: 0.85em;margin: 0 2px;}
@@ -203,6 +203,10 @@
     padding: 1.1rem !important;
   }
 }
+  body:has(#telaConteudo:not(.hidden)) .cont7 img{
+  margin-top:20px !important;
+  margin-bottom:20px !important;
+}
 </style>
 </head>
 <body>
@@ -230,12 +234,12 @@
     <input type="password" id="loginSenha" placeholder="Sua senha">
     <div class="erro" id="msgErroLogin"></div>
     <button class="btn" id="btnEntrar">Entrar para Estudar →</button><br><br>
-    <button style="display: none; id="btn-instalar">📲 Instalar App no Android</button>
+    <button id="btn-instalar">📲 Instalar App no Android</button>
     <button class="btn btn-outline" onclick="window.location.href='index.html'">← Voltar para comprar</button><br><br>
     <div style="text-align:center;border-top:1px dashed #e2e8f0;padding-top:1rem">
       <p style="display:none;margin-bottom:.7rem">😤 Teve algum problema? Reclama aqui que a gente resolve</p>
       <button class="btn btn-reclamacao" onclick="abrirAjuda()">💬 Reclamação ou Ajuda</button>
-      <p style="margin-top:.5rem;font-size:.78rem">Não precisa de senha nem de login pra reclamar.</p>
+      <p style="margin-top:.5rem;font-size:.78rem">Não precisa de senha nem de login pra recla</p>
     </div>
   </div>
   <div id="telaConteudo" class="hidden">
@@ -264,9 +268,11 @@
     <div id="listaModulos"></div>
   </div>
   <div id="telaLeitura" class="hidden">
-    <div class="topo-leitura"><img src="apst46.jpg" alt=""><div class="barra-zoom"><button class="btn-zoom" onclick="ajustarZoom(-0.12)" title="Diminuir letra">A-</button><span class="zoom-info" id="zoomInfo">100%</span><button class="btn-zoom" onclick="ajustarZoom(0.12)" title="Aumentar letra">A+</button><button class="btn-zoom" onclick="resetarZoom()" title="Voltar ao tamanho normal">↺</button></div></div>
-    <button class="btn btn-outline" onclick="voltarParaLista()">← Voltar para as aulas</button>
-    <div class="card"><h2 class="leitura-titulo" id="leituraTitulo"></h2><p class="leitura-sub" id="leituraSub"></p><div class="leitura-conteudo" id="leituraConteudo"></div><div style="height:.8rem"></div><button class="btn" onclick="concluirEVoltar()">✅ Concluir aula e voltar</button><br><br><button class="btn btn-outline" onclick="voltarParaLista()">← Voltar sem concluir</button></div>
+    <div class="topo-leitura"><button class="btn btn-outline" style="width:auto;height:42px;padding:0 .9rem;margin:0 !important;display:flex;align-items:center;justify-content:center" onclick="voltarParaLista()">↩️Voltar</button>      
+   <div class="barra-zoom">      
+    <button class="btn-zoom" onclick="ajustarZoom(-0.12)" title="Diminuir letra">A-</button><span class="zoom-info" id="zoomInfo">100%</span><button class="btn-zoom" onclick="ajustarZoom(0.12)" title="Aumentar letra">A+</button><button class="btn-zoom" onclick="resetarZoom()" title="Voltar ao tamanho normal">↺</button></div></div>    
+    <div class="card"><h2 class="leitura-titulo" id="leituraTitulo"></h2><p class="leitura-sub" id="leituraSub"></p><div class="leitura-conteudo" id="leituraConteudo"></div><div style="height:.8rem"></div><button class="btn" onclick="concluirEVoltar()">✅ Concluir aula e voltar</button>      
+    </div>
   </div>
   <div id="modalAjuda" class="hidden" style="position:fixed;inset:0;background:rgba(15,23,42,.7);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:1000;overflow-y:auto">
     <div class="card" style="max-width:400px;width:100%;margin:auto">
@@ -671,7 +677,7 @@ window.abrirTexto = async function(iMod, iAula){
     aula.textoCompleto = texto;
   }
   if(!texto){
-    texto = "⚠️ Conteúdo não encontrado.\n\nVerifica no Firebase:\n1. Em produtos_maisum > Vigia > Matematica > MMC e MDC tem que estar: REF:mmc-mdc\n2. Em conteudo-fundamental tem que existir o documento mmc-mdc com campo texto preenchido\n3. Nas Regras do Firestore, conteudo-fundamental, conteudo-medio e conteudo-superior precisam estar com allow read: if request.auth != null;";
+    texto = "⚠️ Conteúdo não encontrado.";
   }
   document.getElementById('leituraConteudo').innerHTML = formatarConteudo(texto);
   aplicarZoom();
@@ -749,11 +755,6 @@ onAuthStateChanged(auth, async (user)=>{
     aplicarModoNoturno();
   }
   aplicarModoNoturno();
-  
-  
-  
-  
-  
   
 </script>
 </body>
