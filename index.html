@@ -216,24 +216,25 @@
   });
 </script>
   <script>
-  async function compartilharSite(){
+async function compartilharSite(){
   var url = 'https://apostilasmaisum.com.br/';
-  var texto = 'Apostilas digitais para o concurso de São Mateus-MA';
+  var texto = 'Apostilas digitais para o concurso de São Mateus-MA\n' + url;
   try{
     var resp = await fetch('banner.jpg');
     var blob = await resp.blob();
     var arquivo = new File([blob], 'banner.jpg', {type:'image/jpeg'});
     if(navigator.share && navigator.canShare && navigator.canShare({files:[arquivo]})){
-      await navigator.share({files:[arquivo], text:texto + '\n' + url, url:url});
+      await navigator.share({files:[arquivo], text:texto});
       return;
     }
   }catch(e){}
   if(navigator.share){
-    try{ await navigator.share({title:'MaisUm', text:texto, url:url}); }catch(e){}
+    try{ await navigator.share({text:texto}); }catch(e){}
   }else{
     prompt('Copia o link:', url);
   }
 }
 </script>
+
 </body>
 </html>
